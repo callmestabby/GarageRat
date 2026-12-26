@@ -1,5 +1,5 @@
 {
-  "id": "io.github.callmestabby.ratgdo",
+  "id": "io.github.callmestabby.garagerat",
   "version": "1.0.0",
   "compatibility": ">=12.9.0",
   "sdk": 3,
@@ -8,7 +8,7 @@
     "local"
   ],
   "name": {
-    "en": "ratgdo"
+    "en": "Garage Rat"
   },
   "description": {
     "en": "Your garage door, under local control"
@@ -31,20 +31,21 @@
       "security+"
     ]
   },
-  "brandColor": "#1F5FA8",
+  "brandColor": "#006DD9",
   "images": {
     "small": "/assets/images/small.png",
-    "large": "/assets/images/large.png"
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
   },
   "author": {
     "name": "callmestabby"
   },
-  "source": "https://github.com/callmestabby/homey-ratgdo-app",
+  "source": "https://github.com/callmestabby/GarageRat",
   "bugs": {
-    "url": "https://github.com/callmestabby/homey-ratgdo-app/issues"
+    "url": "https://github.com/callmestabby/GarageRat/issues"
   },
-  "support": "https://github.com/callmestabby/homey-ratgdo-app/issues",
-  "homepage": "https://github.com/callmestabby/homey-ratgdo-app",
+  "support": "https://github.com/callmestabby/GarageRat/issues",
+  "homepage": "https://github.com/callmestabby/GarageRat",
   "permissions": [],
   "api": {
     "getDevices": {

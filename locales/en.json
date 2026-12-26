@@ -8,9 +8,9 @@
     "unknown_option": "Use one of these options: __options__.",
     "door_moving": "Wait until the door has stopped moving.",
     "update_running": "Firmware is already being installed.",
-    "unknown_firmware": "Pick a firmware in the settings of the ratgdo app first.",
+    "unknown_firmware": "Pick a firmware in the settings of the Garage Rat app first.",
     "other_board": "This firmware is for another board.",
-    "custom_build": "This may be your own build or an old one. Install the firmware from the settings of the ratgdo app, which explains the risk.",
+    "custom_build": "This may be your own build or an old one. Install the firmware from the settings of the Garage Rat app, which explains the risk.",
     "no_restart": "The ratgdo did not come back after the update. Check its power and Wi-Fi.",
     "not_installed": "The ratgdo restarted with its old firmware. Try again."
   },

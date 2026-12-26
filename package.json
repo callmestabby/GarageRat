@@ -1,7 +1,7 @@
 {
-  "name": "io.github.callmestabby.ratgdo",
+  "name": "io.github.callmestabby.garagerat",
   "version": "1.0.0",
-  "description": "Homey app for ratgdo garage door controllers",
+  "description": "Garage Rat, a Homey app for ratgdo garage door controllers",
   "license": "GPL-2.0",
   "private": true,
   "main": "app.js",
