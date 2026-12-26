@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Learn mode"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Learn mode on"
+  },
+  "insightsTitleFalse": {
+    "en": "Learn mode off"
+  },
+  "uiQuickAction": false
+}

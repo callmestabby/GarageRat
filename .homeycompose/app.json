@@ -1,0 +1,63 @@
+{
+  "id": "io.github.callmestabby.ratgdo",
+  "version": "1.0.0",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "ratgdo"
+  },
+  "description": {
+    "en": "Your garage door, under local control"
+  },
+  "category": [
+    "security",
+    "appliances"
+  ],
+  "tags": {
+    "en": [
+      "garage",
+      "garage door",
+      "door",
+      "opener",
+      "ratgdo",
+      "chamberlain",
+      "liftmaster",
+      "myq",
+      "esphome",
+      "security+"
+    ]
+  },
+  "brandColor": "#1F5FA8",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png"
+  },
+  "author": {
+    "name": "callmestabby"
+  },
+  "source": "https://github.com/callmestabby/homey-ratgdo-app",
+  "bugs": {
+    "url": "https://github.com/callmestabby/homey-ratgdo-app/issues"
+  },
+  "support": "https://github.com/callmestabby/homey-ratgdo-app/issues",
+  "homepage": "https://github.com/callmestabby/homey-ratgdo-app",
+  "permissions": [],
+  "api": {
+    "getDevices": {
+      "method": "GET",
+      "path": "/devices"
+    },
+    "checkFirmware": {
+      "method": "POST",
+      "path": "/devices/:id/check"
+    },
+    "installFirmware": {
+      "method": "POST",
+      "path": "/devices/:id/install"
+    }
+  }
+}

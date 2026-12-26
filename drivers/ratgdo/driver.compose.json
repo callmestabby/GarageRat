@@ -1,0 +1,126 @@
+{
+  "name": {
+    "en": "Garage door opener"
+  },
+  "class": "garagedoor",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "capabilities": [
+    "garagedoor_closed",
+    "door_state",
+    "door_position",
+    "button.stop",
+    "alarm_obstruction",
+    "alarm_motion",
+    "alarm_close_refused",
+    "alarm_manually_operated",
+    "opener_light",
+    "remotes_locked",
+    "auto_close_hold",
+    "auto_close_time",
+    "auto_close_state",
+    "auto_close_at",
+    "opener_battery",
+    "learn_mode",
+    "parking_laser",
+    "status_led",
+    "vehicle_detected",
+    "vehicle_arriving",
+    "vehicle_leaving",
+    "measure_vehicle_distance",
+    "wall_button",
+    "light_button",
+    "motor_running",
+    "input_open",
+    "input_close",
+    "input_light",
+    "meter_openings",
+    "measure_paired_devices",
+    "measure_encoder",
+    "measure_voltage",
+    "measure_signal_strength",
+    "button.restart",
+    "button.sync",
+    "button.reset_calibration",
+    "button.update_firmware"
+  ],
+  "capabilitiesOptions": {
+    "button.stop": {
+      "title": {
+        "en": "Stop"
+      }
+    },
+    "alarm_motion": {
+      "title": {
+        "en": "Motion"
+      }
+    },
+    "measure_signal_strength": {
+      "title": {
+        "en": "Wi-Fi signal"
+      }
+    },
+    "button.update_firmware": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Install the latest firmware"
+      },
+      "desc": {
+        "en": "Updates the board over Wi-Fi and restarts it. Pick another firmware in the settings of the app."
+      }
+    },
+    "button.restart": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Restart the board"
+      },
+      "desc": {
+        "en": "Restarts the ratgdo. The door does not move."
+      }
+    },
+    "button.sync": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Sync with the opener"
+      },
+      "desc": {
+        "en": "Reads the state of the opener again."
+      }
+    },
+    "button.reset_calibration": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Reset the encoder calibration"
+      },
+      "desc": {
+        "en": "Open and close the door completely afterwards to calibrate it again."
+      }
+    }
+  },
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png"
+  },
+  "icon": "{{driverAssetsPath}}/icon.svg",
+  "pair": [
+    {
+      "id": "start"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "prev": "start",
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

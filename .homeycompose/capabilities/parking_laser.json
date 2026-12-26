@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Parking laser"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Laser on"
+  },
+  "insightsTitleFalse": {
+    "en": "Laser off"
+  },
+  "uiQuickAction": false
+}

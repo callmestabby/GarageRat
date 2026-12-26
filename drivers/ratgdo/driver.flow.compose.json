@@ -1,0 +1,1525 @@
+{
+  "triggers": [
+    {
+      "id": "door_became",
+      "title": {
+        "en": "The door changed to a state"
+      },
+      "titleFormatted": {
+        "en": "The door is now [[state]]"
+      },
+      "hint": {
+        "en": "Starts when the opener reports this state, not when a command is sent."
+      },
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "open",
+              "title": {
+                "en": "open"
+              }
+            },
+            {
+              "id": "closed",
+              "title": {
+                "en": "closed"
+              }
+            },
+            {
+              "id": "opening",
+              "title": {
+                "en": "opening"
+              }
+            },
+            {
+              "id": "closing",
+              "title": {
+                "en": "closing"
+              }
+            },
+            {
+              "id": "stopped",
+              "title": {
+                "en": "stopped part-way"
+              }
+            }
+          ]
+        }
+      ],
+      "tokens": [
+        {
+          "name": "position",
+          "type": "number",
+          "title": {
+            "en": "Position"
+          },
+          "example": 50
+        }
+      ],
+      "highlight": true
+    },
+    {
+      "id": "door_state_changed",
+      "title": {
+        "en": "The door state changed"
+      },
+      "$filter": "capabilities=door_state",
+      "tokens": [
+        {
+          "name": "door_state",
+          "type": "string",
+          "title": {
+            "en": "State"
+          },
+          "example": {
+            "en": "closed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "door_position_changed",
+      "title": {
+        "en": "The door position changed"
+      },
+      "$filter": "capabilities=door_position",
+      "tokens": [
+        {
+          "name": "door_position",
+          "type": "number",
+          "title": {
+            "en": "Position"
+          },
+          "example": 50
+        }
+      ]
+    },
+    {
+      "id": "alarm_obstruction_true",
+      "title": {
+        "en": "An obstruction was detected"
+      },
+      "hint": {
+        "en": "The state of the safety sensors beside the door."
+      },
+      "$filter": "capabilities=alarm_obstruction",
+      "highlight": true
+    },
+    {
+      "id": "alarm_obstruction_false",
+      "title": {
+        "en": "The obstruction was cleared"
+      },
+      "hint": {
+        "en": "The state of the safety sensors beside the door."
+      },
+      "$filter": "capabilities=alarm_obstruction"
+    },
+    {
+      "id": "alarm_close_refused_true",
+      "title": {
+        "en": "The opener refused to close the door"
+      },
+      "$filter": "capabilities=alarm_close_refused"
+    },
+    {
+      "id": "alarm_close_refused_false",
+      "title": {
+        "en": "The door closed after it was refused"
+      },
+      "$filter": "capabilities=alarm_close_refused"
+    },
+    {
+      "id": "alarm_manually_operated_true",
+      "title": {
+        "en": "The door was moved by hand"
+      },
+      "$filter": "capabilities=alarm_manually_operated"
+    },
+    {
+      "id": "alarm_manually_operated_false",
+      "title": {
+        "en": "The opener was used after moving by hand"
+      },
+      "$filter": "capabilities=alarm_manually_operated"
+    },
+    {
+      "id": "opener_light_true",
+      "title": {
+        "en": "The light turned on"
+      },
+      "$filter": "capabilities=opener_light"
+    },
+    {
+      "id": "opener_light_false",
+      "title": {
+        "en": "The light turned off"
+      },
+      "$filter": "capabilities=opener_light"
+    },
+    {
+      "id": "remotes_locked_true",
+      "title": {
+        "en": "The remotes were locked"
+      },
+      "$filter": "capabilities=remotes_locked"
+    },
+    {
+      "id": "remotes_locked_false",
+      "title": {
+        "en": "The remotes were unlocked"
+      },
+      "$filter": "capabilities=remotes_locked"
+    },
+    {
+      "id": "auto_close_hold_true",
+      "title": {
+        "en": "Auto close was paused"
+      },
+      "$filter": "capabilities=auto_close_hold"
+    },
+    {
+      "id": "auto_close_hold_false",
+      "title": {
+        "en": "Auto close was resumed"
+      },
+      "$filter": "capabilities=auto_close_hold"
+    },
+    {
+      "id": "learn_mode_true",
+      "title": {
+        "en": "Learn mode turned on"
+      },
+      "$filter": "capabilities=learn_mode"
+    },
+    {
+      "id": "learn_mode_false",
+      "title": {
+        "en": "Learn mode turned off"
+      },
+      "$filter": "capabilities=learn_mode"
+    },
+    {
+      "id": "parking_laser_true",
+      "title": {
+        "en": "The parking laser turned on"
+      },
+      "$filter": "capabilities=parking_laser"
+    },
+    {
+      "id": "parking_laser_false",
+      "title": {
+        "en": "The parking laser turned off"
+      },
+      "$filter": "capabilities=parking_laser"
+    },
+    {
+      "id": "status_led_true",
+      "title": {
+        "en": "The LED turned on"
+      },
+      "$filter": "capabilities=status_led"
+    },
+    {
+      "id": "status_led_false",
+      "title": {
+        "en": "The LED turned off"
+      },
+      "$filter": "capabilities=status_led"
+    },
+    {
+      "id": "vehicle_detected_true",
+      "title": {
+        "en": "A vehicle was detected"
+      },
+      "$filter": "capabilities=vehicle_detected"
+    },
+    {
+      "id": "vehicle_detected_false",
+      "title": {
+        "en": "The vehicle is gone"
+      },
+      "$filter": "capabilities=vehicle_detected"
+    },
+    {
+      "id": "vehicle_arriving_true",
+      "title": {
+        "en": "A vehicle is arriving"
+      },
+      "$filter": "capabilities=vehicle_arriving"
+    },
+    {
+      "id": "vehicle_arriving_false",
+      "title": {
+        "en": "A vehicle is no longer arriving"
+      },
+      "$filter": "capabilities=vehicle_arriving"
+    },
+    {
+      "id": "vehicle_leaving_true",
+      "title": {
+        "en": "A vehicle is leaving"
+      },
+      "$filter": "capabilities=vehicle_leaving"
+    },
+    {
+      "id": "vehicle_leaving_false",
+      "title": {
+        "en": "A vehicle is no longer leaving"
+      },
+      "$filter": "capabilities=vehicle_leaving"
+    },
+    {
+      "id": "wall_button_true",
+      "title": {
+        "en": "The wall button was pressed"
+      },
+      "$filter": "capabilities=wall_button"
+    },
+    {
+      "id": "wall_button_false",
+      "title": {
+        "en": "The wall button was released"
+      },
+      "$filter": "capabilities=wall_button"
+    },
+    {
+      "id": "light_button_true",
+      "title": {
+        "en": "The wall light button was pressed"
+      },
+      "$filter": "capabilities=light_button"
+    },
+    {
+      "id": "light_button_false",
+      "title": {
+        "en": "The wall light button was released"
+      },
+      "$filter": "capabilities=light_button"
+    },
+    {
+      "id": "motor_running_true",
+      "title": {
+        "en": "The motor started"
+      },
+      "$filter": "capabilities=motor_running"
+    },
+    {
+      "id": "motor_running_false",
+      "title": {
+        "en": "The motor stopped"
+      },
+      "$filter": "capabilities=motor_running"
+    },
+    {
+      "id": "input_open_true",
+      "title": {
+        "en": "The open input turned on"
+      },
+      "hint": {
+        "en": "The dry contact or limit switch on the board."
+      },
+      "$filter": "capabilities=input_open"
+    },
+    {
+      "id": "input_open_false",
+      "title": {
+        "en": "The open input turned off"
+      },
+      "hint": {
+        "en": "The dry contact or limit switch on the board."
+      },
+      "$filter": "capabilities=input_open"
+    },
+    {
+      "id": "input_close_true",
+      "title": {
+        "en": "The close input turned on"
+      },
+      "hint": {
+        "en": "The dry contact or limit switch on the board."
+      },
+      "$filter": "capabilities=input_close"
+    },
+    {
+      "id": "input_close_false",
+      "title": {
+        "en": "The close input turned off"
+      },
+      "hint": {
+        "en": "The dry contact or limit switch on the board."
+      },
+      "$filter": "capabilities=input_close"
+    },
+    {
+      "id": "input_light_true",
+      "title": {
+        "en": "The light input turned on"
+      },
+      "hint": {
+        "en": "The dry contact on the board."
+      },
+      "$filter": "capabilities=input_light"
+    },
+    {
+      "id": "input_light_false",
+      "title": {
+        "en": "The light input turned off"
+      },
+      "hint": {
+        "en": "The dry contact on the board."
+      },
+      "$filter": "capabilities=input_light"
+    },
+    {
+      "id": "auto_close_state_changed",
+      "title": {
+        "en": "The auto close state changed"
+      },
+      "$filter": "capabilities=auto_close_state",
+      "tokens": [
+        {
+          "name": "auto_close_state",
+          "type": "string",
+          "title": {
+            "en": "State"
+          },
+          "example": {
+            "en": "Counting"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto_close_time_changed",
+      "title": {
+        "en": "The auto close time changed"
+      },
+      "$filter": "capabilities=auto_close_time",
+      "tokens": [
+        {
+          "name": "auto_close_time",
+          "type": "string",
+          "title": {
+            "en": "Time"
+          },
+          "example": {
+            "en": "10 min"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto_close_at_changed",
+      "title": {
+        "en": "The time the door will close changed"
+      },
+      "$filter": "capabilities=auto_close_at",
+      "tokens": [
+        {
+          "name": "auto_close_at",
+          "type": "string",
+          "title": {
+            "en": "Closes at"
+          },
+          "example": {
+            "en": "21:30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "opener_battery_changed",
+      "title": {
+        "en": "The opener battery state changed"
+      },
+      "$filter": "capabilities=opener_battery",
+      "tokens": [
+        {
+          "name": "opener_battery",
+          "type": "string",
+          "title": {
+            "en": "State"
+          },
+          "example": {
+            "en": "On battery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measure_vehicle_distance_changed",
+      "title": {
+        "en": "The vehicle distance changed"
+      },
+      "$filter": "capabilities=measure_vehicle_distance",
+      "tokens": [
+        {
+          "name": "measure_vehicle_distance",
+          "type": "number",
+          "title": {
+            "en": "Distance"
+          },
+          "example": 2150
+        }
+      ]
+    },
+    {
+      "id": "meter_openings_changed",
+      "title": {
+        "en": "The number of openings changed"
+      },
+      "$filter": "capabilities=meter_openings",
+      "tokens": [
+        {
+          "name": "meter_openings",
+          "type": "number",
+          "title": {
+            "en": "Openings"
+          },
+          "example": 1234
+        }
+      ]
+    },
+    {
+      "id": "measure_paired_devices_changed",
+      "title": {
+        "en": "The number of paired devices changed"
+      },
+      "$filter": "capabilities=measure_paired_devices",
+      "tokens": [
+        {
+          "name": "measure_paired_devices",
+          "type": "number",
+          "title": {
+            "en": "Paired devices"
+          },
+          "example": 4
+        }
+      ]
+    },
+    {
+      "id": "measure_encoder_changed",
+      "title": {
+        "en": "The encoder value changed"
+      },
+      "$filter": "capabilities=measure_encoder",
+      "tokens": [
+        {
+          "name": "measure_encoder",
+          "type": "number",
+          "title": {
+            "en": "Steps"
+          },
+          "example": 250
+        }
+      ]
+    },
+    {
+      "id": "entity_changed",
+      "title": {
+        "en": "The value of an entity changed"
+      },
+      "titleFormatted": {
+        "en": "[[entity]] changed"
+      },
+      "hint": {
+        "en": "Works with everything the firmware reports, including settings and entities you added yourself."
+      },
+      "args": [
+        {
+          "name": "entity",
+          "type": "autocomplete",
+          "title": {
+            "en": "Entity"
+          },
+          "placeholder": {
+            "en": "Entity"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "value",
+          "type": "string",
+          "title": {
+            "en": "Value"
+          },
+          "example": {
+            "en": "on"
+          }
+        },
+        {
+          "name": "number",
+          "type": "number",
+          "title": {
+            "en": "Value as a number"
+          },
+          "example": 1
+        }
+      ]
+    },
+    {
+      "id": "opener_sync_failed",
+      "title": {
+        "en": "The opener does not respond"
+      },
+      "hint": {
+        "en": "The board could not reach the opener after it started."
+      }
+    },
+    {
+      "id": "firmware_update_available",
+      "title": {
+        "en": "A firmware update is available"
+      },
+      "tokens": [
+        {
+          "name": "version",
+          "type": "string",
+          "title": {
+            "en": "Version"
+          },
+          "example": {
+            "en": "3570"
+          }
+        }
+      ]
+    },
+    {
+      "id": "firmware_updated",
+      "title": {
+        "en": "New firmware was installed"
+      },
+      "tokens": [
+        {
+          "name": "version",
+          "type": "string",
+          "title": {
+            "en": "Version"
+          },
+          "example": {
+            "en": "3570"
+          }
+        }
+      ]
+    },
+    {
+      "id": "firmware_update_failed",
+      "title": {
+        "en": "Installing firmware failed"
+      },
+      "tokens": [
+        {
+          "name": "error",
+          "type": "string",
+          "title": {
+            "en": "Reason"
+          },
+          "example": {
+            "en": "The device is offline"
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "door_state_is",
+      "title": {
+        "en": "The door !{{is|is not}} in a state"
+      },
+      "titleFormatted": {
+        "en": "The door !{{is|is not}} [[state]]"
+      },
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "open",
+              "title": {
+                "en": "open"
+              }
+            },
+            {
+              "id": "closed",
+              "title": {
+                "en": "closed"
+              }
+            },
+            {
+              "id": "opening",
+              "title": {
+                "en": "opening"
+              }
+            },
+            {
+              "id": "closing",
+              "title": {
+                "en": "closing"
+              }
+            },
+            {
+              "id": "stopped",
+              "title": {
+                "en": "stopped part-way"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "door_position_above",
+      "title": {
+        "en": "The door !{{is|is not}} open further than"
+      },
+      "titleFormatted": {
+        "en": "The door !{{is|is not}} open further than [[position]]"
+      },
+      "args": [
+        {
+          "name": "position",
+          "type": "range",
+          "title": {
+            "en": "Position"
+          },
+          "min": 0,
+          "max": 99,
+          "step": 1,
+          "label": {
+            "en": "%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "is_alarm_obstruction",
+      "title": {
+        "en": "The door !{{is|is not}} obstructed"
+      },
+      "hint": {
+        "en": "The state of the safety sensors beside the door."
+      },
+      "$filter": "capabilities=alarm_obstruction",
+      "highlight": true
+    },
+    {
+      "id": "is_alarm_close_refused",
+      "title": {
+        "en": "The opener !{{refused|did not refuse}} to close the door"
+      },
+      "$filter": "capabilities=alarm_close_refused"
+    },
+    {
+      "id": "is_alarm_manually_operated",
+      "title": {
+        "en": "The door !{{was|was not}} moved by hand"
+      },
+      "$filter": "capabilities=alarm_manually_operated"
+    },
+    {
+      "id": "is_opener_light",
+      "title": {
+        "en": "The light !{{is|is not}} on"
+      },
+      "$filter": "capabilities=opener_light"
+    },
+    {
+      "id": "is_remotes_locked",
+      "title": {
+        "en": "The remotes !{{are|are not}} locked"
+      },
+      "$filter": "capabilities=remotes_locked"
+    },
+    {
+      "id": "is_auto_close_hold",
+      "title": {
+        "en": "Auto close !{{is|is not}} paused"
+      },
+      "$filter": "capabilities=auto_close_hold"
+    },
+    {
+      "id": "is_learn_mode",
+      "title": {
+        "en": "Learn mode !{{is|is not}} on"
+      },
+      "$filter": "capabilities=learn_mode"
+    },
+    {
+      "id": "is_parking_laser",
+      "title": {
+        "en": "The parking laser !{{is|is not}} on"
+      },
+      "$filter": "capabilities=parking_laser"
+    },
+    {
+      "id": "is_status_led",
+      "title": {
+        "en": "The LED !{{is|is not}} on"
+      },
+      "$filter": "capabilities=status_led"
+    },
+    {
+      "id": "is_vehicle_detected",
+      "title": {
+        "en": "A vehicle !{{is|is not}} detected"
+      },
+      "$filter": "capabilities=vehicle_detected"
+    },
+    {
+      "id": "is_vehicle_arriving",
+      "title": {
+        "en": "A vehicle !{{is|is not}} arriving"
+      },
+      "$filter": "capabilities=vehicle_arriving"
+    },
+    {
+      "id": "is_vehicle_leaving",
+      "title": {
+        "en": "A vehicle !{{is|is not}} leaving"
+      },
+      "$filter": "capabilities=vehicle_leaving"
+    },
+    {
+      "id": "is_wall_button",
+      "title": {
+        "en": "The wall button !{{is|is not}} pressed"
+      },
+      "$filter": "capabilities=wall_button"
+    },
+    {
+      "id": "is_light_button",
+      "title": {
+        "en": "The wall light button !{{is|is not}} pressed"
+      },
+      "$filter": "capabilities=light_button"
+    },
+    {
+      "id": "is_motor_running",
+      "title": {
+        "en": "The motor !{{is|is not}} running"
+      },
+      "$filter": "capabilities=motor_running"
+    },
+    {
+      "id": "is_input_open",
+      "title": {
+        "en": "The open input !{{is|is not}} on"
+      },
+      "hint": {
+        "en": "The dry contact or limit switch on the board."
+      },
+      "$filter": "capabilities=input_open"
+    },
+    {
+      "id": "is_input_close",
+      "title": {
+        "en": "The close input !{{is|is not}} on"
+      },
+      "hint": {
+        "en": "The dry contact or limit switch on the board."
+      },
+      "$filter": "capabilities=input_close"
+    },
+    {
+      "id": "is_input_light",
+      "title": {
+        "en": "The light input !{{is|is not}} on"
+      },
+      "hint": {
+        "en": "The dry contact on the board."
+      },
+      "$filter": "capabilities=input_light"
+    },
+    {
+      "id": "auto_close_state_is",
+      "title": {
+        "en": "The auto close state !{{is|is not}}"
+      },
+      "titleFormatted": {
+        "en": "The auto close state !{{is|is not}} [[state]]"
+      },
+      "$filter": "capabilities=auto_close_state",
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "Ready",
+              "title": {
+                "en": "Ready"
+              }
+            },
+            {
+              "id": "Counting",
+              "title": {
+                "en": "Counting"
+              }
+            },
+            {
+              "id": "Holding",
+              "title": {
+                "en": "Holding"
+              }
+            },
+            {
+              "id": "Closing alert",
+              "title": {
+                "en": "Closing alert"
+              }
+            },
+            {
+              "id": "Disabled",
+              "title": {
+                "en": "Disabled"
+              }
+            },
+            {
+              "id": "Unknown",
+              "title": {
+                "en": "Unknown"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opener_battery_is",
+      "title": {
+        "en": "The opener battery !{{is|is not}} in a state"
+      },
+      "titleFormatted": {
+        "en": "The opener battery state !{{is|is not}} [[state]]"
+      },
+      "$filter": "capabilities=opener_battery",
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "Full",
+              "title": {
+                "en": "Full"
+              }
+            },
+            {
+              "id": "Charging",
+              "title": {
+                "en": "Charging"
+              }
+            },
+            {
+              "id": "On battery",
+              "title": {
+                "en": "On battery"
+              }
+            },
+            {
+              "id": "Low battery",
+              "title": {
+                "en": "Low battery"
+              }
+            },
+            {
+              "id": "No battery",
+              "title": {
+                "en": "No battery"
+              }
+            },
+            {
+              "id": "Battery connected",
+              "title": {
+                "en": "Battery connected"
+              }
+            },
+            {
+              "id": "Unknown",
+              "title": {
+                "en": "Unknown"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entity_is",
+      "title": {
+        "en": "An entity !{{has|does not have}} a value"
+      },
+      "titleFormatted": {
+        "en": "[[entity]] !{{is|is not}} [[value]]"
+      },
+      "hint": {
+        "en": "Something that can be switched is on or off."
+      },
+      "args": [
+        {
+          "name": "entity",
+          "type": "autocomplete",
+          "title": {
+            "en": "Entity"
+          },
+          "placeholder": {
+            "en": "Entity"
+          }
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "title": {
+            "en": "Value"
+          },
+          "placeholder": {
+            "en": "on"
+          }
+        }
+      ]
+    },
+    {
+      "id": "entity_above",
+      "title": {
+        "en": "An entity !{{is|is not}} above a number"
+      },
+      "titleFormatted": {
+        "en": "[[entity]] !{{is|is not}} above [[value]]"
+      },
+      "args": [
+        {
+          "name": "entity",
+          "type": "autocomplete",
+          "title": {
+            "en": "Entity"
+          },
+          "placeholder": {
+            "en": "Entity"
+          }
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "title": {
+            "en": "Number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "firmware_update_exists",
+      "title": {
+        "en": "A firmware update !{{is|is not}} available"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "door_stop",
+      "title": {
+        "en": "Stop the door"
+      }
+    },
+    {
+      "id": "door_set_position",
+      "title": {
+        "en": "Move the door to a position"
+      },
+      "titleFormatted": {
+        "en": "Move the door to [[position]]"
+      },
+      "hint": {
+        "en": "0% is closed and 100% is open."
+      },
+      "args": [
+        {
+          "name": "position",
+          "type": "range",
+          "title": {
+            "en": "Position"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "label": {
+            "en": "%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "switch_opener_light",
+      "title": {
+        "en": "Switch the light"
+      },
+      "titleFormatted": {
+        "en": "Turn the light [[state]]"
+      },
+      "$filter": "capabilities=opener_light",
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "on"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "off"
+              }
+            },
+            {
+              "id": "toggle",
+              "title": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch_remotes_locked",
+      "title": {
+        "en": "Lock or unlock the remotes"
+      },
+      "titleFormatted": {
+        "en": "Set the remotes to [[state]]"
+      },
+      "hint": {
+        "en": "Locked remotes cannot move the door. Homey still can."
+      },
+      "$filter": "capabilities=remotes_locked",
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "locked"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "unlocked"
+              }
+            },
+            {
+              "id": "toggle",
+              "title": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch_auto_close_hold",
+      "title": {
+        "en": "Pause or resume auto close"
+      },
+      "titleFormatted": {
+        "en": "Set auto close to [[state]]"
+      },
+      "$filter": "capabilities=auto_close_hold",
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "paused"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "running"
+              }
+            },
+            {
+              "id": "toggle",
+              "title": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch_learn_mode",
+      "title": {
+        "en": "Switch learn mode"
+      },
+      "titleFormatted": {
+        "en": "Turn learn mode [[state]]"
+      },
+      "hint": {
+        "en": "In learn mode the opener pairs with any remote that is used near it."
+      },
+      "$filter": "capabilities=learn_mode",
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "on"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "off"
+              }
+            },
+            {
+              "id": "toggle",
+              "title": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch_parking_laser",
+      "title": {
+        "en": "Switch the parking laser"
+      },
+      "titleFormatted": {
+        "en": "Turn the parking laser [[state]]"
+      },
+      "$filter": "capabilities=parking_laser",
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "on"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "off"
+              }
+            },
+            {
+              "id": "toggle",
+              "title": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch_status_led",
+      "title": {
+        "en": "Switch the LED"
+      },
+      "titleFormatted": {
+        "en": "Turn the LED [[state]]"
+      },
+      "$filter": "capabilities=status_led",
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "on"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "off"
+              }
+            },
+            {
+              "id": "toggle",
+              "title": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auto_close_set_time",
+      "title": {
+        "en": "Set the auto close time"
+      },
+      "titleFormatted": {
+        "en": "Set the auto close time to [[time]]"
+      },
+      "hint": {
+        "en": "The opener only accepts this while the door is closed."
+      },
+      "$filter": "capabilities=auto_close_time",
+      "args": [
+        {
+          "name": "time",
+          "type": "dropdown",
+          "title": {
+            "en": "Time"
+          },
+          "values": [
+            {
+              "id": "Off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "1 min",
+              "title": {
+                "en": "1 min"
+              }
+            },
+            {
+              "id": "5 min",
+              "title": {
+                "en": "5 min"
+              }
+            },
+            {
+              "id": "10 min",
+              "title": {
+                "en": "10 min"
+              }
+            },
+            {
+              "id": "15 min",
+              "title": {
+                "en": "15 min"
+              }
+            },
+            {
+              "id": "20 min",
+              "title": {
+                "en": "20 min"
+              }
+            },
+            {
+              "id": "30 min",
+              "title": {
+                "en": "30 min"
+              }
+            },
+            {
+              "id": "60 min",
+              "title": {
+                "en": "60 min"
+              }
+            },
+            {
+              "id": "90 min",
+              "title": {
+                "en": "90 min"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entity_press",
+      "title": {
+        "en": "Press a button of the firmware"
+      },
+      "titleFormatted": {
+        "en": "Press [[entity]]"
+      },
+      "args": [
+        {
+          "name": "entity",
+          "type": "autocomplete",
+          "title": {
+            "en": "Entity"
+          },
+          "placeholder": {
+            "en": "Entity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "entity_switch",
+      "title": {
+        "en": "Turn a switch of the firmware on or off"
+      },
+      "titleFormatted": {
+        "en": "Turn [[entity]] [[state]]"
+      },
+      "args": [
+        {
+          "name": "entity",
+          "type": "autocomplete",
+          "title": {
+            "en": "Entity"
+          },
+          "placeholder": {
+            "en": "Entity"
+          }
+        },
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "on"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "off"
+              }
+            },
+            {
+              "id": "toggle",
+              "title": {
+                "en": "Toggle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entity_set_number",
+      "title": {
+        "en": "Set a number of the firmware"
+      },
+      "titleFormatted": {
+        "en": "Set [[entity]] to [[value]]"
+      },
+      "args": [
+        {
+          "name": "entity",
+          "type": "autocomplete",
+          "title": {
+            "en": "Entity"
+          },
+          "placeholder": {
+            "en": "Entity"
+          }
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "title": {
+            "en": "Number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "entity_select",
+      "title": {
+        "en": "Pick an option of the firmware"
+      },
+      "titleFormatted": {
+        "en": "Set [[entity]] to [[option]]"
+      },
+      "args": [
+        {
+          "name": "entity",
+          "type": "autocomplete",
+          "title": {
+            "en": "Entity"
+          },
+          "placeholder": {
+            "en": "Entity"
+          }
+        },
+        {
+          "name": "option",
+          "type": "text",
+          "title": {
+            "en": "Option"
+          },
+          "placeholder": {
+            "en": "Verbose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "firmware_install",
+      "title": {
+        "en": "Install the latest firmware"
+      },
+      "hint": {
+        "en": "Does nothing if it is installed already. The board restarts, which takes about a minute."
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "LED"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "LED on"
+  },
+  "insightsTitleFalse": {
+    "en": "LED off"
+  },
+  "uiQuickAction": false
+}

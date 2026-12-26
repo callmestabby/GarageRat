@@ -1,0 +1,71 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Auto close time"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "values": [
+    {
+      "id": "Off",
+      "title": {
+        "en": "Off"
+      }
+    },
+    {
+      "id": "1 min",
+      "title": {
+        "en": "1 min"
+      }
+    },
+    {
+      "id": "5 min",
+      "title": {
+        "en": "5 min"
+      }
+    },
+    {
+      "id": "10 min",
+      "title": {
+        "en": "10 min"
+      }
+    },
+    {
+      "id": "15 min",
+      "title": {
+        "en": "15 min"
+      }
+    },
+    {
+      "id": "20 min",
+      "title": {
+        "en": "20 min"
+      }
+    },
+    {
+      "id": "30 min",
+      "title": {
+        "en": "30 min"
+      }
+    },
+    {
+      "id": "60 min",
+      "title": {
+        "en": "60 min"
+      }
+    },
+    {
+      "id": "90 min",
+      "title": {
+        "en": "90 min"
+      }
+    },
+    {
+      "id": "Other",
+      "title": {
+        "en": "Other"
+      }
+    }
+  ]
+}

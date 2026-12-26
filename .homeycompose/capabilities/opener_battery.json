@@ -1,0 +1,9 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Opener battery"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

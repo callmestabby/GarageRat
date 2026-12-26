@@ -1,0 +1,16 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Vehicle leaving"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Vehicle leaving"
+  },
+  "insightsTitleFalse": {
+    "en": "Vehicle left"
+  }
+}

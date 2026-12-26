@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+    <style>
+      .row { display: flex; justify-content: space-between; margin: 0.5em 0; }
+      .buttons { display: flex; gap: 0.75em; margin-top: 1em; }
+      progress { width: 100%; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header class="homey-header">
+      <h1 class="homey-title" data-i18n="settings.title"></h1>
+      <p class="homey-subtitle" data-i18n="settings.subtitle"></p>
+    </header>
+
+    <p id="none" data-i18n="settings.none" hidden></p>
+    <div id="devices"></div>
+
+    <template id="device">
+      <fieldset class="homey-form-fieldset">
+        <legend class="homey-form-legend name"></legend>
+        <div class="row"><span data-i18n="settings.installed"></span><span class="version"></span></div>
+        <div class="row"><span data-i18n="settings.latest"></span><span class="latest"></span></div>
+        <p class="custom" hidden></p>
+        <div class="homey-form-group">
+          <label class="homey-form-label"><span class="firmware-label"></span>
+            <select class="homey-form-select firmware"></select>
+          </label>
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label"><span class="url-label"></span>
+            <input class="homey-form-input url" type="url" placeholder="https://" />
+          </label>
+        </div>
+        <progress max="100" hidden></progress>
+        <p class="status" role="status"></p>
+        <div class="buttons">
+          <button class="homey-button-secondary check"></button>
+          <button class="homey-button-primary install"></button>
+        </div>
+      </fieldset>
+    </template>
+
+    <script type="text/javascript">
+      var POLL_INTERVAL = 2000;
+
+      function onHomeyReady(Homey) {
+        var cards = {};
+        var t = function (key, values) { return Homey.__('settings.' + key, values); };
+
+        function api(method, path, body) {
+          return new Promise(function (resolve, reject) {
+            var done = function (error, result) {
+              if (error) reject(error);
+              else resolve(result);
+            };
+            if (method === 'GET') Homey.api(method, path, done);
+            else Homey.api(method, path, body || {}, done);
+          });
+        }
+
+        function fail(error) {
+          Homey.alert(error.message || String(error));
+        }
+
+        function createCard(device) {
+          var root = document.getElementById('device').content.cloneNode(true).firstElementChild;
+          var find = function (selector) { return root.querySelector(selector); };
+          var card = { root: root, find: find };
+          root.querySelectorAll('[data-i18n]').forEach(function (element) {
+            element.textContent = Homey.__(element.getAttribute('data-i18n'));
+          });
+          find('.custom').textContent = t('custom');
+          find('.firmware-label').textContent = t('firmware');
+          find('.url-label').textContent = t('url');
+          find('.check').textContent = t('check');
+          find('.install').textContent = t('install');
+
+          find('.check').addEventListener('click', function () {
+            api('POST', '/devices/' + device.id + '/check').then(show).catch(fail);
+          });
+          find('.install').addEventListener('click', function () {
+            var warning = t('confirm', { name: card.device.name });
+            if (card.device.customBuild) warning = t('custom') + '\n\n' + warning;
+            Homey.confirm(warning, 'warning', function (error, accepted) {
+              if (error || !accepted) return;
+              api('POST', '/devices/' + device.id + '/install', {
+                firmware: find('.firmware').value,
+                url: find('.url').value.trim(),
+                confirmed: true,
+              }).then(show).catch(fail);
+            });
+          });
+          document.getElementById('devices').appendChild(root);
+          return card;
+        }
+
+        function statusText(device) {
+          var update = device.update;
+          if (update.state === 'running') return t(update.step) + (update.step === 'upload' ? ' ' + update.progress + '%' : '');
+          if (update.state === 'done') return t('done', { version: update.version });
+          if (update.state === 'failed') return t('failed', { error: update.error });
+          return device.online ? '' : t('offline');
+        }
+
+        function show(device) {
+          var card = cards[device.id] || (cards[device.id] = createCard(device));
+          var previous = card.device;
+          card.device = device;
+          var find = card.find;
+          var running = device.update.state === 'running';
+          find('.name').textContent = device.name;
+          find('.version').textContent = [device.firmwareName, device.version].filter(Boolean).join(', ') || t('unknown');
+          find('.latest').textContent = device.latestVersion || t('unknown');
+          find('.custom').hidden = !device.customBuild;
+
+          // Leave the user's choice alone while the page refreshes
+          if (!previous || previous.firmware !== device.firmware) {
+            var select = find('.firmware');
+            select.textContent = '';
+            device.choices.forEach(function (choice) {
+              select.appendChild(new Option(choice.name, choice.id, false, choice.id === device.firmware));
+            });
+            if (!device.firmware) select.insertBefore(new Option('', '', true, true), select.firstChild);
+          }
+
+          var bar = find('progress');
+          bar.hidden = !running;
+          if (running && device.update.step === 'upload') bar.value = device.update.progress;
+          else bar.removeAttribute('value');
+          find('.status').textContent = statusText(device);
+          find('.install').disabled = running || !device.online;
+          find('.check').disabled = running || !device.firmware;
+        }
+
+        function refresh() {
+          return api('GET', '/devices').then(function (devices) {
+            document.getElementById('none').hidden = devices.length > 0;
+            devices.forEach(show);
+          });
+        }
+
+        refresh().catch(fail).then(function () {
+          Homey.ready();
+          setInterval(function () { refresh().catch(function () {}); }, POLL_INTERVAL);
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "io.github.callmestabby.ratgdo",
+  "version": "1.0.0",
+  "description": "Homey app for ratgdo garage door controllers",
+  "license": "GPL-2.0",
+  "private": true,
+  "main": "app.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:live": "node --test test/live-releases.js",
+    "flash": "node tools/flash.js"
+  }
+}

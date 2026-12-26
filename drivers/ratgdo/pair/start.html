@@ -1,0 +1,51 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.subtitle"></p>
+</header>
+
+<button id="search" class="homey-button-primary-full" data-i18n="pair.search"></button>
+
+<fieldset class="homey-form-fieldset" style="margin-top: 2em">
+  <legend class="homey-form-legend" data-i18n="pair.or"></legend>
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="address" data-i18n="pair.address"></label>
+    <input class="homey-form-input" id="address" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="192.168.1.50" />
+  </div>
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="key" data-i18n="pair.key"></label>
+    <input class="homey-form-input" id="key" type="password" autocomplete="off" />
+  </div>
+</fieldset>
+
+<button id="connect" class="homey-button-secondary-full" data-i18n="pair.connect"></button>
+
+<script type="application/javascript">
+  (function () {
+    var connect = document.getElementById('connect');
+    var address = document.getElementById('address');
+
+    document.getElementById('search').addEventListener('click', function () {
+      Homey.emit('search').then(function () {
+        Homey.showView('list_devices');
+      }).catch(function (error) {
+        Homey.alert(error.message || String(error), 'error');
+      });
+    });
+
+    connect.addEventListener('click', function () {
+      connect.disabled = true;
+      connect.textContent = Homey.__('pair.connecting');
+      Homey.emit('manual', {
+        address: address.value,
+        encryptionKey: document.getElementById('key').value,
+      }).then(function () {
+        Homey.showView('list_devices');
+      }).catch(function (error) {
+        Homey.alert(error.message || String(error), 'error');
+      }).then(function () {
+        connect.disabled = false;
+        connect.textContent = Homey.__('pair.connect');
+      });
+    });
+  })();
+</script>

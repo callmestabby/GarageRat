@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Remotes locked"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Remotes locked"
+  },
+  "insightsTitleFalse": {
+    "en": "Remotes unlocked"
+  },
+  "uiQuickAction": false
+}

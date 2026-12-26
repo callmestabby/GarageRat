@@ -1,0 +1,53 @@
+{
+  "error": {
+    "offline": "The ratgdo is offline. Check its power and Wi-Fi, and the address in the device settings.",
+    "other_device": "Another ratgdo answers at this address. Correct the address in the device settings.",
+    "not_supported": "The firmware on this ratgdo does not support this.",
+    "no_device": "This ratgdo is not in Homey anymore.",
+    "out_of_range": "Use a number from __min__ to __max__.",
+    "unknown_option": "Use one of these options: __options__.",
+    "door_moving": "Wait until the door has stopped moving.",
+    "update_running": "Firmware is already being installed.",
+    "unknown_firmware": "Pick a firmware in the settings of the ratgdo app first.",
+    "other_board": "This firmware is for another board.",
+    "custom_build": "This may be your own build or an old one. Install the firmware from the settings of the ratgdo app, which explains the risk.",
+    "no_restart": "The ratgdo did not come back after the update. Check its power and Wi-Fi.",
+    "not_installed": "The ratgdo restarted with its old firmware. Try again."
+  },
+  "update": {
+    "uploading": "Installing firmware: __progress__%",
+    "restarting": "Restarting with the new firmware"
+  },
+  "pair": {
+    "title": "Add your ratgdo",
+    "subtitle": "The board needs the ESPHome firmware for ratgdo and a connection to your Wi-Fi.",
+    "search": "Search my network",
+    "or": "Not found? Enter its address",
+    "address": "IP address",
+    "key": "Encryption key, only for your own build",
+    "connect": "Connect",
+    "connecting": "Connecting",
+    "invalid_address": "Enter an IP address or host name, such as 192.168.1.50.",
+    "no_door": "This ESPHome device has no garage door."
+  },
+  "settings": {
+    "title": "Firmware",
+    "subtitle": "Install firmware on your ratgdo over Wi-Fi.",
+    "none": "Add a ratgdo to Homey first.",
+    "installed": "Installed",
+    "latest": "Latest release",
+    "unknown": "Unknown",
+    "offline": "Offline",
+    "firmware": "Firmware",
+    "url": "Or the address of your own .ota.bin file",
+    "check": "Check for updates",
+    "install": "Install",
+    "custom": "This looks like your own build or an old one. If its Wi-Fi name and password are part of the build, the published firmware does not have them, and the board opens its own \"ratgdo\" Wi-Fi network to set them up again.",
+    "confirm": "Install this firmware on __name__? Keep the board powered until it is done. The door cannot be controlled from Homey for about a minute.",
+    "download": "Downloading",
+    "upload": "Installing",
+    "restart": "Restarting",
+    "done": "Installed release __version__.",
+    "failed": "Failed: __error__"
+  }
+}

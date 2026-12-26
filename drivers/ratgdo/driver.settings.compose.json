@@ -1,0 +1,85 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Connection"
+    },
+    "children": [
+      {
+        "id": "address",
+        "type": "text",
+        "label": {
+          "en": "Address"
+        },
+        "value": "",
+        "hint": {
+          "en": "The IP address or host name of the ratgdo. Give it a fixed address in your router if Homey loses it."
+        }
+      },
+      {
+        "id": "port",
+        "type": "number",
+        "label": {
+          "en": "Port"
+        },
+        "value": 6053,
+        "min": 1,
+        "max": 65535
+      },
+      {
+        "id": "encryption_key",
+        "type": "password",
+        "label": {
+          "en": "Encryption key"
+        },
+        "value": "",
+        "hint": {
+          "en": "Only for your own ESPHome build with an API encryption key."
+        }
+      },
+      {
+        "id": "ota_password",
+        "type": "password",
+        "label": {
+          "en": "Update password"
+        },
+        "value": "",
+        "hint": {
+          "en": "Only for your own ESPHome build with an OTA password."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Firmware"
+    },
+    "children": [
+      {
+        "id": "firmware",
+        "type": "label",
+        "label": {
+          "en": "Firmware"
+        },
+        "value": "-"
+      },
+      {
+        "id": "firmware_version",
+        "type": "label",
+        "label": {
+          "en": "Release"
+        },
+        "value": "-"
+      },
+      {
+        "id": "esphome_version",
+        "type": "label",
+        "label": {
+          "en": "ESPHome version"
+        },
+        "value": "-"
+      }
+    ]
+  }
+]

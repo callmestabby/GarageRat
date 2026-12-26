@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Auto close hold"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Auto close paused"
+  },
+  "insightsTitleFalse": {
+    "en": "Auto close resumed"
+  },
+  "uiQuickAction": false
+}
