@@ -58,7 +58,10 @@ async function start(t, options = {}) {
     const available = once(device, 'available');
     await device.onInit();
     await available;
-    await until(() => device.getCapabilityValue('garagedoor_closed') === true);
+    // The first states come in one by one
+    await until(() => ['garagedoor_closed', 'alarm_obstruction', 'auto_close_at']
+      .every((capability) => device.getCapabilityValue(capability) !== null));
+    assert.equal(device.getCapabilityValue('garagedoor_closed'), true);
   }
   const nextCommand = (type) => new Promise((resolve) => {
     board.onCommand = (received, message) => received === type && resolve(message);
